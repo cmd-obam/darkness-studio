@@ -30,7 +30,7 @@ export const PROMPT_CATEGORIES = [
     placeholder: '예) 버려진 지하 감옥',
   },
   {
-    id: 'misc',
+    id: 'etc',
     label: '기타',
     placeholder: '제작할 대상의 이름을 입력하세요.',
   },
@@ -58,4 +58,8 @@ export function findPromptCategory(id: PromptCategoryId) {
     PROMPT_CATEGORIES.find((category) => category.id === id) ??
     PROMPT_CATEGORIES[0]
   )
+}
+
+export function isPromptCategoryId(value: string): value is PromptCategoryId {
+  return (PROMPT_CATEGORY_IDS as readonly string[]).includes(value)
 }

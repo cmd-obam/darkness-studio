@@ -1,21 +1,18 @@
-import type { PromptCategoryId, PromptTemplate } from '../types/prompt.ts'
-import { characterTemplates } from './character.ts'
-import { dungeonTemplates } from './dungeon.ts'
-import { equipmentTemplates } from './equipment.ts'
-import { fieldTemplates } from './field.ts'
-import { miscTemplates } from './misc.ts'
-import { monsterTemplates } from './monster.ts'
-import { villageTemplates } from './village.ts'
+import type { PromptCategoryId } from '../types/prompt.ts'
+import { characterPromptDefault } from './character.ts'
+import { dungeonPromptDefault } from './dungeon.ts'
+import { equipmentPromptDefault } from './equipment.ts'
+import { etcPromptDefault } from './etc.ts'
+import { fieldPromptDefault } from './field.ts'
+import { monsterPromptDefault } from './monster.ts'
+import { villagePromptDefault } from './village.ts'
 
-export const promptTemplates: Record<
-  PromptCategoryId,
-  readonly PromptTemplate[]
-> = {
-  character: characterTemplates,
-  monster: monsterTemplates,
-  equipment: equipmentTemplates,
-  village: villageTemplates,
-  field: fieldTemplates,
-  dungeon: dungeonTemplates,
-  misc: miscTemplates,
+export const defaultPromptTemplates: Record<PromptCategoryId, string> = {
+  character: characterPromptDefault,
+  monster: monsterPromptDefault,
+  equipment: equipmentPromptDefault,
+  village: villagePromptDefault,
+  field: fieldPromptDefault,
+  dungeon: dungeonPromptDefault,
+  etc: etcPromptDefault,
 }
