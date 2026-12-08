@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import { AppRoutes } from '../App.tsx'
@@ -42,5 +42,20 @@ describe('app shell', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: '도감' }),
     ).toBeInTheDocument()
+  })
+
+  it('switches between the creator and gallery tabs', () => {
+    renderAt('/creator')
+
+    fireEvent.click(screen.getByRole('link', { name: '도감' }))
+    expect(
+      screen.getByRole('heading', { level: 1, name: '도감' }),
+    ).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('link', { name: '작성' }))
+    expect(
+      screen.getByRole('heading', { level: 1, name: '작성' }),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '캐릭터' })).toBeInTheDocument()
   })
 })
